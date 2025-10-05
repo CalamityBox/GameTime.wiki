@@ -60,8 +60,8 @@ public class MyGameObject
     
     private void Start() 
     {
-        TimeManager.Instance.Clock.OnTimeChanged += TimeManager_OnTimeChanged
-            _timeDisplay = GetComponent<TextMeshProUGui>();
+        TimeManager.Instance.Clock.OnTimeChanged += TimeManager_OnTimeChanged;
+        _timeDisplay = GetComponent<TextMeshProUGui>();
     }
     
     private void TimeManager_OnTimeChanged(object sender, BaseClock.OnTimeChangedEventArgs e)
