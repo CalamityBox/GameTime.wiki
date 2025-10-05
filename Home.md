@@ -49,7 +49,7 @@ useful because the ```TimeOnly``` struct cannot track a default format, so displ
 clunky reference to the clock. For example:
 
 ```csharp
-public class TimeManager : ISingleton
+public class TimeManager : MonoBehaviour, ISingleton
 {
     public MinuteClock Clock;
 }
@@ -753,7 +753,7 @@ or a "time trials" race where the player must beat a time of 5 minutes. Therefor
 #### Example
 
 ```csharp
-public class TeamTrialsManager : Monobehavior 
+public class TeamTrialsManager : MonoBehaviour
 {
     
     private Duration _passingTime = 5 * Duration.OneMinute;
