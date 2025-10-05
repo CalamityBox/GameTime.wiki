@@ -237,7 +237,7 @@ TimeOnly time = new(12, 38, 6, 52); // The time is 12:38:06:052 PM
 ##### 3 `TimeOnly(int hours, int minutes, int seconds = 0)`
 
 Similar to the *Constructor 2* except there is no `milliseconds` argument and
-the seconds` argument is optional with a default set to `0`. The allows
+the `seconds` argument is optional with a default set to `0`. The allows
 for more concise initializations.
 
 Example:
