@@ -1,5 +1,3 @@
-# Documentation
-
 ## Installation
 
 This package can be installed creating a new folder in your Unity Packages directory and running
