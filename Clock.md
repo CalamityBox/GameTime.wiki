@@ -1,5 +1,3 @@
-# Clock
-
 The ```Clock``` is the primary component to manage in-game time. It uses a ```TimeOnly``` struct to track and manage in-game time and 
 communicate it to other game components. Often a game needs a clock of only one format, such as a clock that 
 displays times as "8 AM" and invokes events only when the hour changes, or a clock that displays as "8:00 AM" 
