@@ -1,40 +1,44 @@
-The ```Clock``` is the primary component to manage in-game time. It uses a ```TimeOnly``` struct to track and manage in-game time and 
+The `Clock` is the primary component to manage in-game time. It uses a `TimeOnly` struct to track and manage in-game time and 
 communicate it to other game components. 
 
 Often a game needs a clock of only one format, such as a clock that 
 displays times as "8 AM" and invokes events only when the hour changes, or a clock that displays as "8:00 AM" 
-and invokes events whenever the hour or minute changes. Therefore, the ```Clock``` is arranged into several 
+and invokes events whenever the hour or minute changes. Therefore, the `Clock` is arranged into several 
 classes of varying levels of time specificity that are created with sensible defaults.
 
 ## Constructor
 
-The ```BaseClock``` is an abstract class and thus cannot be initialized. However, every inheriting clock has
-the same constructor which accepts a ```TimeOnly``` starting time and an optional ```string``` parameter to
+The `BaseClock` is an abstract class and thus cannot be initialized. However, every inheriting clock has
+the same constructor which accepts a `TimeOnly` starting time and an optional `string` parameter to
 set the default format of the clock.
 
 ## Events
 
 ### OnTimeChanged
 
-The ```OnTimeChanged``` event invokes when the ```Time``` property changes at the level of specificity set
-by the inheriting class. For example, ```HourClock.OnTimeChanged``` event will only invoke when the ```Hour```
-component of the ```Time``` property has changed. Behind the scenes, every ```Clock``` still stores the full
+The `OnTimeChanged` event invokes when the `Time` property changes at the level of specificity set
+by the inheriting class. For example, `HourClock.OnTimeChanged` event will only invoke when the `Hour`
+component of the `Time` property has changed. Behind the scenes, every ```Clock``` still stores the full
 precision time down to the millisecond.
 
 Every time changed event
 
-- ```OnHourChanged```
-- ```OnMinuteChanged```
-- ```OnSecondChanged```
-- ```OnMillisecondChanged```
+- `OnHourChanged`
+- `OnMinuteChanged`
+- `OnSecondChanged`
+- `OnMillisecondChanged`
 
-Inherits from the ```OnTimeChangedEventArgs``` class and can access the same properties which includes
+Inherits from the `OnTimeChangedEventArgs` class and can access the same properties which includes
 the following:
 
-- **Time -** ```TimeOnly``` The time recorded by the clock when the event was invoked.
-- **TimeString -** ```string``` The formatted string of ```Time``` using the clock's ```Format``` property. This is
-useful because the ```TimeOnly``` struct cannot track a default format, so displaying the time would require
-clunky reference to the clock. For example:
+- **Time -** `TimeOnly` The time recorded by the clock when the event was invoked.
+- **TimeString -** `string` The formatted string of `Time` using the clock's `Format` property. This is
+useful because the `TimeOnly` struct cannot track a default format, so displaying the time would require
+clunky reference to the clock.
+- **PreviousTime -** `TimeOnly` The time recorded by the clock the frame before the event was invoked.
+- **PreviousTimeString -** `string` The formatted string of `PreviousTime` using the clock's `Format` property.
+- **DeltaTime -** `Duration` The timespan between `Time` and `PreviousTime`.
+- **DayProgress -** `float` The proportion of the day completed relative to the start time, midnight.
 
 ```csharp
 public class TimeManager : MonoBehaviour, ISingleton
